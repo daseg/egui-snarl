@@ -2564,6 +2564,34 @@ impl<T> Snarl<T> {
             ui,
         );
     }
+
+    /// Render [`Snarl`] with a bounded maximum size for the interaction area.
+    ///
+    /// Unlike [`show`](Self::show), this constrains the snarl's interaction
+    /// rect to `max_size`, preventing it from stealing pointer events outside
+    /// its allocated area. Use this when the snarl is placed alongside other
+    /// interactive widgets (e.g., a 3D viewport).
+    #[inline]
+    pub fn show_bounded<V>(
+        &mut self,
+        viewer: &mut V,
+        style: &SnarlStyle,
+        id_salt: impl Hash,
+        max_size: Vec2,
+        ui: &mut Ui,
+    ) where
+        V: SnarlViewer<T>,
+    {
+        show_snarl(
+            ui.make_persistent_id(id_salt),
+            *style,
+            Vec2::ZERO,
+            max_size,
+            self,
+            viewer,
+            ui,
+        );
+    }
 }
 
 #[inline]
